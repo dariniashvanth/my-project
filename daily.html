@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Hub Dashboard</title>
+  <link rel="stylesheet" href="daily.css" />
+</head>
+<body>
+  <header>
+    <h1>🌞 Daily Hub Dashboard</h1>
+    <input type="text" id="globalSearch" placeholder="Search news, movies, or recipes..." />
+  </header>
+
+  <main>
+    <section class="card" id="weather">
+      <h2>Weather</h2>
+      <div class="content">Loading weather...</div>
+    </section>
+
+    <section class="card" id="currency">
+      <h2>Currency Converter</h2>
+      <div class="content">
+        <input type="number" id="amount" placeholder="Amount" />
+        <select id="fromCurrency"></select>
+        <select id="toCurrency"></select>
+        <button id="convertBtn">Convert</button>
+        <p id="conversionResult"></p>
+      </div>
+    </section>
+
+    <section class="card" id="news">
+      <h2>Daily News</h2>
+      <ul class="content" id="newsList">Loading news...</ul>
+    </section>
+
+    <section class="card" id="recipe">
+      <h2>Recipe Finder</h2>
+      <input type="text" id="recipeSearch" placeholder="Search recipes..." />
+      <button id="recipeBtn">Search</button>
+      <ul class="content" id="recipeList"></ul>
+    </section>
+
+    <section class="card" id="quote">
+      <h2>Quote of the Day</h2>
+      <p class="content" id="quoteText">Loading quote...</p>
+    </section>
+
+    <section class="card" id="sports">
+      <h2>Sports Scoreboard</h2>
+      <ul class="content" id="sportsList">Loading scores...</ul>
+    </section>
+
+    <section class="card" id="movies">
+      <h2>Movie Recommendations</h2>
+      <input type="text" id="movieSearch" placeholder="Search movies..." />
+      <button id="movieBtn">Search</button>
+      <ul class="content" id="movieList"></ul>
+    </section>
+  </main>
+
+  <script src="daily.js"></script>
+</body>
+</html>
+

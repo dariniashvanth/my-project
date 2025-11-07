@@ -1,0 +1,90 @@
+:root {
+  --sidebar-bg: #1f2937;
+  --muted: #64748b;
+  --card-radius: 12px;
+  --calendar-today: #0a3968;
+  --calendar-accent: #e6eef8;
+}
+
+body {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f8f9fa;
+}
+
+/* Sidebar */
+.sidebar {
+  min-width: 220px;
+  max-width: 220px;
+  background: var(--sidebar-bg);
+  color: #fff;
+  min-height: 100vh;
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar h5 {
+  text-align: left;
+  font-weight: 600;
+  font-size: 32px;
+  margin-bottom: 1.5rem;
+  color: #fff;
+}
+
+.sidebar .nav-link {
+  color: #cbd5e1;
+  margin: 6px 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.sidebar .nav-link:hover {
+  background: #374151;
+  color: #fff;
+  text-decoration: none;
+}
+
+.sidebar .nav-link.active {
+  background: #aeb5c4;
+  color: black;
+}
+
+/* Main Content */
+.content {
+  flex-grow: 1;
+  padding: 20px;
+}
+
+.card-metric {
+  border-radius: var(--card-radius);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.metric-value {
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.metric-sub {
+  font-size: 14px;
+  color: gray;
+}
+
+.equal-height {
+  height: 100%;
+}
+
+.bg-navy {
+  background-color: #0a3968;
+}
+
+/* Search Bar Styling */
+.input-group .form-control {
+  border-radius: 8px 0 0 8px;
+}
+
+.input-group .btn {
+  border-radius: 0 8px 8px 0;
+}
