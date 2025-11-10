@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Hub Dashboard</title>
+  <link rel="stylesheet" href="abc.css" />
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>🌞 Daily Hub Dashboard</h1>
+    <input type="text" id="globalSearch" placeholder="Search news..." />
+  </header>
+
+  <main>
+    <!-- Hero Section: News (70%) + Weather (30%) -->
+    <div class="hero-section">
+
+      <!-- 📰 News Carousel -->
+      <section class="card news-card">
+        <h2>Top Headlines</h2>
+        <div class="hero-carousel">
+          <div class="carousel-wrapper">
+            <!-- News slides dynamically injected -->
+          </div>
+          <div class="carousel-nav prev">&#10094;</div>
+          <div class="carousel-nav next">&#10095;</div>
+        </div>
+      </section>
+
+      <!-- 🌦️ Weather Card -->
+      <section class="card weather-card">
+        <h2>Weather</h2>
+        <div class="search-box">
+          <input type="text" id="cityInput" placeholder="Enter city name..." />
+        </div>
+        <div class="current-weather">
+          <div class="temperature" id="currentTemp">--°C</div>
+          <div class="weather-icon" id="currentIcon">☀️</div>
+          <div class="weather-tip" id="weatherTip">Loading...</div>
+          <div class="location" id="locationName">--</div>
+        </div>
+        <div class="daily-forecast">
+          <h3>Daily Forecast</h3>
+          <div class="forecast-cards" id="forecastCards">
+            <!-- Forecast cards injected here -->
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="abc.js"></script>
+</body>
+</html>

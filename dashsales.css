@@ -46,7 +46,8 @@ body {
 }
 
 .sidebar .nav-link.active {
-  background: #aeb5c4;
+
+background: #aeb5c4;
   color: black;
 }
 
@@ -70,7 +71,7 @@ body {
   border: 2px solid #ddd;
 }
 
-/* Filter bar */
+
 .filter-bar {
   display: flex;
   flex-wrap: nowrap;

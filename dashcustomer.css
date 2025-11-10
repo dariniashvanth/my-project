@@ -12,7 +12,7 @@ body {
   background-color: #f8f9fa;
 }
 
-/* Sidebar */
+
 .sidebar {
   min-width: 220px;
   max-width: 220px;
@@ -32,7 +32,7 @@ body {
   color: #fff;
 }
 
-.sidebar .nav-link {
+.sidebar .nav-link   {
   color: #cbd5e1;
   margin: 6px 0;
   padding: 8px 12px;
@@ -47,11 +47,12 @@ body {
 }
 
 .sidebar .nav-link.active {
-  background: #aeb5c4;
+ 
+background: #aeb5c4;
   color: black;
 }
 
-/* Main Content */
+
 .content {
   flex-grow: 1;
   padding: 20px;
@@ -80,7 +81,7 @@ body {
   background-color: #0a3968;
 }
 
-/* Search Bar Styling */
+
 .input-group .form-control {
   border-radius: 8px 0 0 8px;
 }

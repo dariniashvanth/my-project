@@ -1,161 +1,106 @@
-// Insert your own API keys below 👇
-const WEATHER_API_KEY = "http://api.openweathermap.org/data/2.5/forecast?id=524901&appid={API key}";
-const NEWS_API_KEY = "https://newsapi.org/register";
-const SPOONACULAR_API_KEY = "https://spoonacular.com/food-api?utm_source";
-const OMDB_API_KEY = "https://www.omdbapi.com/apikey.aspx?utm_source";
+// ===== WEATHER USING OPEN-METEO API (7-Day Forecast + Search) =====
 
 document.addEventListener("DOMContentLoaded", () => {
-  // ===== 1. WEATHER =====
-  function fetchWeather() {
-    const weatherDiv = document.querySelector("#weather .content");
-    fetch(`https://api.openweathermap.org/data/2.5/weather?q=London&appid=${WEATHER_API_KEY}&units=metric`)
-      .then(res => res.json())
-      .then(data => {
-        weatherDiv.innerHTML = `
-          <strong>${data.name}</strong><br>
-          🌡️ ${data.main.temp}°C <br>
-          ☁️ ${data.weather[0].description}
-        `;
-      })
-      .catch(() => (weatherDiv.textContent = "Error fetching weather"));
+  const weatherDiv = document.querySelector("#weather .content");
+
+  // Fetch coordinates from city name (using Open-Meteo's Geocoding API)
+  async function getCoordinates(city) {
+    const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`);
+    const data = await res.json();
+    if (data.results && data.results.length > 0) {
+      const { latitude, longitude, name, country } = data.results[0];
+      return { latitude, longitude, name, country };
+    } else {
+      throw new Error("City not found");
+    }
   }
-  fetchWeather();
 
-  // ===== 2. CURRENCY =====
-  const fromCurrency = document.getElementById("fromCurrency");
-  const toCurrency = document.getElementById("toCurrency");
-  const convertBtn = document.getElementById("convertBtn");
-  const conversionResult = document.getElementById("conversionResult");
+  // Fetch weather for given coordinates
+  async function fetchWeather(latitude = 52.52, longitude = 13.41, locationName = "Berlin") {
+    weatherDiv.textContent = "Loading weather...";
 
-  function fetchCurrencies() {
-    fetch("https://api.exchangerate.host/latest")
-      .then(res => res.json())
-      .then(data => {
-        const currencies = Object.keys(data.rates);
-        currencies.forEach(cur => {
-          fromCurrency.innerHTML += `<option value="${cur}">${cur}</option>`;
-          toCurrency.innerHTML += `<option value="${cur}">${cur}</option>`;
-        });
-      });
+    const url =
+      `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}` +
+      `&daily=temperature_2m_max,temperature_2m_min,weathercode&current_weather=true&timezone=auto`;
+
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("Network response was not ok");
+      const data = await res.json();
+
+      const current = data.current_weather;
+      const daily = data.daily;
+
+      const icon = getWeatherIcon(current.weathercode);
+      const localTime = new Date(current.time).toLocaleString();
+
+      // Build 7-day forecast
+      let forecastHTML = "<ul>";
+      for (let i = 0; i < daily.time.length; i++) {
+        const date = new Date(daily.time[i]);
+        const dayName = date.toLocaleDateString("en-US", { weekday: "short" });
+        const min = daily.temperature_2m_min[i];
+        const max = daily.temperature_2m_max[i];
+        const code = daily.weathercode[i];
+        const dayIcon = getWeatherIcon(code);
+        forecastHTML += `<li>${dayName}: ${dayIcon} ${min}°C - ${max}°C</li>`;
+      }
+      forecastHTML += "</ul>";
+
+      weatherDiv.innerHTML = `
+        <strong>📍 ${locationName}</strong><br>
+        ${icon} <strong>${current.temperature}°C</strong><br>
+        💨 Wind: ${current.windspeed} km/h<br>
+        ⏰ Time: ${localTime}<br><br>
+        <h4>7-Day Forecast</h4>
+        ${forecastHTML}
+      `;
+    } catch (error) {
+      console.error("Error fetching weather:", error);
+      weatherDiv.textContent = "Error fetching weather data.";
+    }
   }
-  fetchCurrencies();
 
-  convertBtn.addEventListener("click", () => {
-    const amount = document.getElementById("amount").value;
-    const from = fromCurrency.value;
-    const to = toCurrency.value;
-    fetch(`https://api.exchangerate.host/convert?from=${from}&to=${to}&amount=${amount}`)
-      .then(res => res.json())
-      .then(data => {
-        conversionResult.textContent = `${amount} ${from} = ${data.result.toFixed(2)} ${to}`;
-      });
-  });
-
-  // ===== 3. NEWS =====
-  function fetchNews(query = "") {
-    const newsList = document.getElementById("newsList");
-    let url = query
-      ? `https://newsapi.org/v2/everything?q=${query}&language=en&apiKey=${NEWS_API_KEY}`
-      : `https://newsapi.org/v2/top-headlines?country=us&apiKey=${NEWS_API_KEY}`;
-    fetch(url)
-      .then(res => res.json())
-      .then(data => {
-        newsList.innerHTML = "";
-        data.articles.slice(0, 5).forEach(article => {
-          const li = document.createElement("li");
-          li.innerHTML = `<a href="${article.url}" target="_blank">${article.title}</a>`;
-          newsList.appendChild(li);
-        });
-      })
-      .catch(() => (newsList.textContent = "Error fetching news"));
+  // Simple weather icon mapping
+  function getWeatherIcon(code) {
+    if ([0].includes(code)) return "☀️ Clear";
+    if ([1, 2].includes(code)) return "🌤️ Partly Cloudy";
+    if ([3].includes(code)) return "☁️ Cloudy";
+    if ([45, 48].includes(code)) return "🌫️ Fog";
+    if ([51, 53, 55, 56, 57].includes(code)) return "🌦️ Drizzle";
+    if ([61, 63, 65, 66, 67].includes(code)) return "🌧️ Rain";
+    if ([71, 73, 75, 77, 85, 86].includes(code)) return "❄️ Snow";
+    if ([80, 81, 82].includes(code)) return "🌧️ Showers";
+    if ([95, 96, 99].includes(code)) return "⛈️ Thunderstorm";
+    return "🌍";
   }
-  fetchNews();
 
-  // ===== 4. QUOTE =====
-  function fetchQuote() {
-    const quoteText = document.getElementById("quoteText");
-    fetch("https://api.quotable.io/random")
-      .then(res => res.json())
-      .then(data => {
-        quoteText.textContent = `"${data.content}" — ${data.author}`;
-      })
-      .catch(() => (quoteText.textContent = "Error fetching quote"));
-  }
-  fetchQuote();
+  // Handle search input
+  const searchInput = document.createElement("input");
+  searchInput.type = "text";
+  searchInput.placeholder = "Enter city name...";
+  searchInput.style = "width: 90%; padding: 8px; margin-top: 10px;";
+  weatherDiv.before(searchInput);
 
-  // ===== 5. RECIPES =====
-  const recipeBtn = document.getElementById("recipeBtn");
-  recipeBtn.addEventListener("click", () => {
-    const query = document.getElementById("recipeSearch").value;
-    const recipeList = document.getElementById("recipeList");
-    fetch(`https://api.spoonacular.com/recipes/complexSearch?query=${query}&number=5&apiKey=${SPOONACULAR_API_KEY}`)
-      .then(res => res.json())
-      .then(data => {
-        recipeList.innerHTML = "";
-        data.results.forEach(recipe => {
-          const li = document.createElement("li");
-          li.textContent = recipe.title;
-          recipeList.appendChild(li);
-        });
-      })
-      .catch(() => (recipeList.textContent = "Error fetching recipes"));
-  });
-
-  // ===== 6. SPORTS ===== (example placeholder)
-  function fetchSports() {
-    const sportsList = document.getElementById("sportsList");
-    const dummyScores = [
-      "Team A 2 - 1 Team B",
-      "Team C 0 - 0 Team D",
-      "Team E 3 - 2 Team F",
-    ];
-    sportsList.innerHTML = "";
-    dummyScores.forEach(score => {
-      const li = document.createElement("li");
-      li.textContent = score;
-      sportsList.appendChild(li);
-    });
-  }
-  fetchSports();
-
-  // ===== 7. MOVIES =====
-  const movieBtn = document.getElementById("movieBtn");
-  movieBtn.addEventListener("click", () => {
-    const query = document.getElementById("movieSearch").value;
-    fetchMovies(query);
-  });
-
-  function fetchMovies(query = "popular") {
-    const movieList = document.getElementById("movieList");
-    fetch(`https://www.omdbapi.com/?s=${query}&apikey=${OMDB_API_KEY}`)
-      .then(res => res.json())
-      .then(data => {
-        movieList.innerHTML = "";
-        if (data.Search) {
-          data.Search.slice(0, 5).forEach(movie => {
-            const li = document.createElement("li");
-            li.textContent = `${movie.Title} (${movie.Year})`;
-            movieList.appendChild(li);
-          });
-        } else {
-          movieList.textContent = "No movies found.";
-        }
-      })
-      .catch(() => (movieList.textContent = "Error fetching movies"));
-  }
-  fetchMovies();
-
-  // ===== 8. GLOBAL SEARCH =====
-  const globalSearch = document.getElementById("globalSearch");
-  globalSearch.addEventListener("keypress", e => {
-    if (e.key === "Enter") {
-      const q = e.target.value.trim();
-      if (!q) return;
-      fetchNews(q);
-      fetchMovies(q);
-      const recipeSearchInput = document.getElementById("recipeSearch");
-      recipeSearchInput.value = q;
-      recipeBtn.click();
+  searchInput.addEventListener("keypress", async (e) => {
+    if (e.key === "Enter" && searchInput.value.trim() !== "") {
+      try {
+        const city = searchInput.value.trim();
+        const { latitude, longitude, name, country } = await getCoordinates(city);
+        fetchWeather(latitude, longitude, `${name}, ${country}`);
+      } catch {
+        weatherDiv.textContent = "City not found.";
+      }
     }
   });
+
+  // Default load: get user location, fallback to London
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      pos => fetchWeather(pos.coords.latitude, pos.coords.longitude, "Your Location"),
+      () => fetchWeather(51.51, -0.13, "London, UK")
+    );
+  } else {
+    fetchWeather(51.51, -0.13, "London, UK");
+  }
 });

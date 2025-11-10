@@ -18,7 +18,7 @@ nav {
   width: 100%;
   z-index: 10;
   padding: 20px 0;
-  background-color:  rgba(255, 255, 255, 0.85);
+  background-color:  rgba(255, 255, 255, 0.655);
 }
 
 .container {
@@ -31,7 +31,8 @@ nav {
 }
 
 .headerone img {
-  height:20px;
+ 
+  height:30px;
 }
 
 .ulmain {
@@ -51,8 +52,8 @@ nav {
   font-weight: 400;
 }
 .logo {
-  height: 1px;
-  width: 90px ;
+  height: 50px;
+  width: 100px;
 }
 
 
@@ -65,7 +66,7 @@ nav {
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: #f0f0f0; /* fallback color */
+  background-color: #f0f0f0; 
 }
 
 .hero-container {
@@ -104,14 +105,15 @@ nav {
 
 .hero-image img {
   width: 100%;
-  max-width: 500px; /* adjust as needed */
+  max-width: 500px; 
   height: auto;
   border-radius: 12px;
+   margin-top: 40px;
 }
 
-/* Explore More button - orange with white text */
+
 .explore-btn {
-  background-color: #f46a2b; /* bright orange */
+  background-color: #f46a2b; 
   color: white;
   font-weight: 500;
   padding: 12px 24px;
@@ -122,13 +124,13 @@ nav {
 }
 
 .explore-btn:hover {
-  background-color: #e55a1c; /* darker orange on hover */
+  background-color: #e55a1c; 
 }
 
-/* Book Now button - transparent with underline and arrow */
+
 .book-btn {
   background-color: white;
-  color: #0d023a; /* dark text color */
+  color: #0d023a; 
   font-weight: 500;
   padding: 12px 24px;
   border: none;
@@ -150,7 +152,7 @@ nav {
 }
 
 .book-btn:hover .arrow {
-  transform: translateX(5px); /* arrow moves slightly on hover */
+  transform: translateX(5px); 
 }
 
 .container1 {
